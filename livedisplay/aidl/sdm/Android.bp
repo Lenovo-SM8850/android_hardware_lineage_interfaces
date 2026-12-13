@@ -49,6 +49,9 @@ cc_binary {
     }) + select(soong_config_variable("livedisplay_sdm", "enable_pa"), {
         false: ["-DENABLE_PA=false"],
         default: ["-DENABLE_PA=true"],
+    }) + select(soong_config_variable("livedisplay_sdm", "restore_mode_pa"), {
+        true: ["-DRESTORE_MODE_PA"],
+        default: [],
     }),
     srcs: [
         ":vendor.lineage.livedisplay-sdm-dm",

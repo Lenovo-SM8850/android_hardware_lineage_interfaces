@@ -158,7 +158,7 @@ status_t SDMController::getGlobalPaConfig(HsicConfig* cfg) {
 }
 
 status_t SDMController::setGlobalPaConfig(HsicConfig* cfg) {
-    CONTROLLER_CHECK(set_global_pa_config, hctx_, kDisplayId, 1 /* enable */, cfg);
+    CONTROLLER_CHECK(set_global_pa_config, hctx_, kDisplayId, cfg != nullptr, cfg);
 }
 
 status_t SDMController::getFeatureVersion(uint32_t feature_id, SdmFeatureVersion* ver) {

@@ -150,7 +150,15 @@ ndk::ScopedAStatus PictureAdjustment::setPictureAdjustment(const HSIC& hsic) {
     HsicConfig config = {0,
                          {static_cast<int32_t>(hsic.hue), hsic.saturation, hsic.intensity,
                           hsic.contrast, hsic.saturationThreshold}};
-    if (controller_->setGlobalPaConfig(&config) != OK) {
+    HsicConfig* overrideConfig = &config;
+#ifdef RESTORE_MODE_PA
+    // LiveDisplay sends the same defaults on startup and on reset.
+    if (hsic.hue == 0.f && hsic.saturation == 0.f && hsic.intensity == 0.f &&
+        hsic.contrast == 0.f && hsic.saturationThreshold == 0.f) {
+        overrideConfig = nullptr;
+    }
+#endif
+    if (controller_->setGlobalPaConfig(overrideConfig) != OK) {
         return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }
 
